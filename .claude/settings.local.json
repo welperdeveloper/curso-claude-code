@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(npx --yes create-next-app@latest . --typescript --tailwind --eslint --app --src-dir=false --import-alias \"@/*\" --use-npm --yes)",
+      "Bash(command -v nvm)",
+      "Read(//home/inspiron/.nvm/**)",
+      "Bash(command -v n)",
+      "Bash(command -v fnm)",
+      "Bash(command -v volta)",
+      "mcp__context7__resolve-library-id",
+      "mcp__context7__query-docs",
+      "Bash(claude mcp *)"
+    ]
+  }
+}
