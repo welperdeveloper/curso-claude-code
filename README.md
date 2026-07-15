@@ -1,6 +1,6 @@
-# projeto-1
+# curso-claude-code
 
-Projeto Next.js com App Router, TypeScript e TailwindCSS.
+Projeto base (starter) em Next.js para praticar/estudar workflows com Claude Code. Ainda não possui features de negócio implementadas — é o scaffold inicial (App Router + TypeScript + TailwindCSS), já estruturado com as convenções de arquitetura definidas em `CLAUDE.md`.
 
 ## Tech Stack
 
@@ -8,6 +8,8 @@ Projeto Next.js com App Router, TypeScript e TailwindCSS.
 - [React 19](https://react.dev)
 - TypeScript
 - [TailwindCSS 4](https://tailwindcss.com)
+- shadcn/ui (primitivos em `components/ui/`)
+- React Hook Form + Zod (validação de formulários)
 - ESLint
 
 ## Requisitos
@@ -50,8 +52,24 @@ types/          # tipos globais e schemas Zod compartilhados
 public/         # assets estáticos
 ```
 
+Dentro de cada página/rota, o padrão recomendado (ver `.claude/rules/rules-global.md`) é organizar por camadas:
+
+```
+app/nome-da-rota/
+├── page.tsx           # Server Component (entrada da rota)
+├── _components/       # componentes específicos da página
+├── _actions/          # Server Actions da página
+└── _data-access/      # Data Access Layer (queries)
+```
+
+### Convenções principais
+
 - Server Components por padrão — `'use client'` só quando necessário (hooks, eventos, browser APIs).
-- Mutações de dados via Server Actions em `actions/`; nunca chamar o banco diretamente em Client Components.
+- Mutações de dados via Server Actions em `actions/` (ou `_actions/` por rota); nunca chamar o banco diretamente em Client Components.
+- Validação de dados sempre com Zod, tanto em formulários (React Hook Form) quanto nas Server Actions.
+- Sem `any` explícito — usar `unknown` + type guard.
+- Tailwind only — sem CSS inline ou styled-components.
+- Nomes de arquivo em kebab-case; componentes em PascalCase.
 
 ## Variáveis de Ambiente
 
@@ -63,3 +81,4 @@ public/         # assets estáticos
 
 - [Next.js Documentation](https://nextjs.org/docs)
 - [Learn Next.js](https://nextjs.org/learn)
+- [Claude Code Documentation](https://docs.claude.com/claude-code)
